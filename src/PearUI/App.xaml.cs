@@ -225,6 +225,11 @@ public partial class App : Application
 
         if (changed(x => x.StageManager)) StageManager.StageManager.Instance.SetEnabled(s.StageManager);
 
+        if (changed(x => x.GlobalScreenCornersEnabled) || changed(x => x.GlobalScreenCornerRadius)
+            || changed(x => x.HideGlobalScreenCornersInFullscreen))
+            GlobalScreenCorners.Apply(s.GlobalScreenCornersEnabled, s.GlobalScreenCornerRadius,
+                s.HideGlobalScreenCornersInFullscreen);
+
         // Notifications in PearUI's own look (Windows' own banners are turned off while this is on).
         if (changed(x => x.CustomNotifications))
         {
@@ -401,6 +406,7 @@ public partial class App : Application
         _displayDebounce.Stop();
         RebuildMenuBars();
         RebuildDock();
+        GlobalScreenCorners.RefreshDisplays();
     }
 
     // ===================== public API for windows =====================
@@ -639,6 +645,7 @@ public partial class App : Application
         try { Shell.AppSwitcher.Instance.Stop(); } catch { }   // Alt+Tab is Windows' own again
         try { MenuBar.NotificationBanners.Stop(); Core.NotificationService.RestoreBanners(); } catch { }   // Windows' banners come back
         try { Shell.MacContextMenu.Instance.Stop(); } catch { }
+        try { GlobalScreenCorners.Stop(); } catch { }
         try { TaskbarController.Show(); } catch { }
         try { _hotCorners?.Dispose(); } catch { }
         try { _windowFitter?.Dispose(); } catch { }
