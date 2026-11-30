@@ -41,6 +41,12 @@ public class AppSettings
     public string Theme { get; set; } = "System";   // System | Light | Dark
     public string Accent { get; set; } = "System";  // System | Blue | Purple | Pink | Red | Orange | Yellow | Green | Graphite
     public bool UseBlur { get; set; } = true;
+    /// <summary>Draw rounded black masks at the four physical corners of every display.</summary>
+    public bool GlobalScreenCornersEnabled { get; set; }
+    /// <summary>Corner radius in device-independent pixels (0–80).</summary>
+    public int GlobalScreenCornerRadius { get; set; } = 28;
+    /// <summary>Hide the screen-corner masks on a display while a full-screen app is active there.</summary>
+    public bool HideGlobalScreenCornersInFullscreen { get; set; } = true;
     /// <summary>How solid the PearUI Terminal window is (30 = very see-through, 100 = solid).</summary>
     public int TerminalOpacity { get; set; } = 60;
     /// <summary>Drop-down terminal (like Yakuake): Win+T slides it down from the top of the screen and back up.</summary>
