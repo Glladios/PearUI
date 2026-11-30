@@ -204,6 +204,28 @@
                             </StackPanel>
                         </StackPanel>
                     </Border>
+
+                    <TextBlock Text="GLOBAL SCREEN CORNERS" Style="{StaticResource GroupLabel}"/>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <CheckBox x:Name="GlobalScreenCornersEnabled" Content="Global Screen Corners"/>
+                            <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,10" TextWrapping="Wrap"
+                                       Text="Applies subtle, configurable rounded corners to the entire display, simulating the physical rounded edges of a modern monitor. Supports multiple displays and optional fullscreen suppression."/>
+                            <Grid Style="{StaticResource Row}"
+                                  IsEnabled="{Binding IsChecked, ElementName=GlobalScreenCornersEnabled}">
+                                <TextBlock Text="Corner radius" VerticalAlignment="Center"/>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Slider x:Name="GlobalScreenCornerRadius" Style="{StaticResource PlainSlider}"
+                                            Minimum="0" Maximum="80" TickFrequency="1"/>
+                                    <TextBlock Text="{Binding Value, ElementName=GlobalScreenCornerRadius, StringFormat={}{0:0} px}"
+                                               Width="48" TextAlignment="Right" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                            <Separator/>
+                            <CheckBox x:Name="HideGlobalScreenCornersInFullscreen" Content="Hide in fullscreen apps"
+                                      IsEnabled="{Binding IsChecked, ElementName=GlobalScreenCornersEnabled}"/>
+                        </StackPanel>
+                    </Border>
                 </StackPanel>
 
                 <!-- ================= Desktop & Stage Manager ================= -->
