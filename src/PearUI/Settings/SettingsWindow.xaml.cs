@@ -104,6 +104,9 @@ public partial class SettingsWindow : Shell.OverlayWindow
         ThemeBox.SelectedIndex = S.Theme switch { "Light" => 1, "Dark" => 2, _ => 0 };
         AccentBox.SelectedItem = ThemeManager.AccentNames.Contains(S.Accent) ? S.Accent : "System";
         UseBlur.IsChecked = S.UseBlur;
+        GlobalScreenCornersEnabled.IsChecked = S.GlobalScreenCornersEnabled;
+        GlobalScreenCornerRadius.Value = Math.Clamp(S.GlobalScreenCornerRadius, 0, 80);
+        HideGlobalScreenCornersInFullscreen.IsChecked = S.HideGlobalScreenCornersInFullscreen;
         TerminalOpacity.Value = S.TerminalOpacity;
         TerminalDropdown.IsChecked = S.TerminalDropdown;
         TerminalDropdownAutoHide.IsChecked = S.TerminalDropdownAutoHide;
@@ -190,6 +193,14 @@ public partial class SettingsWindow : Shell.OverlayWindow
         Bool(ReplaceStartMenu, v => S.ReplaceStartMenu = v);
         Bool(AutoCheckUpdates, v => S.AutoCheckUpdates = v);
         Bool(UseBlur, v => S.UseBlur = v);
+        Bool(GlobalScreenCornersEnabled, v => S.GlobalScreenCornersEnabled = v);
+        Bool(HideGlobalScreenCornersInFullscreen, v => S.HideGlobalScreenCornersInFullscreen = v);
+        GlobalScreenCornerRadius.ValueChanged += (_, e) =>
+        {
+            if (_loading) return;
+            S.GlobalScreenCornerRadius = (int)Math.Round(e.NewValue);
+            Changed();
+        };
         TerminalShellBox.SelectionChanged += (_, _) =>
         {
             if (_loading || TerminalShellBox.SelectedItem is not ComboBoxItem item) return;
