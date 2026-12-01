@@ -169,8 +169,12 @@ public partial class MenuBarWindow : OverlayWindow
         // Return only after the game has been gone a moment: focus flickers around game launches and switches.
         if ((DateTime.Now - _lastFullScreen).TotalMilliseconds <= 700) return;
         _appBar?.Resume();
-        if (!IsVisible && !_autoHidden) { Show(); _appBar?.UpdatePosition(); }
-        GlobalScreenCorners.BringToFront();
+        if (!IsVisible && !_autoHidden)
+        {
+            Show();
+            _appBar?.UpdatePosition();
+            GlobalScreenCorners.BringToFront();
+        }
     }
 
     private void EdgeTick()
