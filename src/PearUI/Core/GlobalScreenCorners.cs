@@ -55,6 +55,13 @@ public static class GlobalScreenCorners
         UpdateVisibility();
     }
 
+    /// <summary>Raises the corner masks above shell surfaces such as the menu bar.</summary>
+    public static void BringToFront()
+    {
+        if (!_enabled) return;
+        foreach (var overlay in Overlays) overlay.BringToFront();
+    }
+
     /// <summary>Recreates overlays after Windows reports a display topology or resolution change.</summary>
     public static void RefreshDisplays()
     {
@@ -163,6 +170,13 @@ public static class GlobalScreenCorners
             {
                 Hide();
             }
+        }
+
+        public void BringToFront()
+        {
+            if (!IsVisible || Handle == IntPtr.Zero) return;
+            Win32.SetWindowPos(Handle, Win32.HWND_TOPMOST, 0, 0, 0, 0,
+                Win32.SWP_NOMOVE | Win32.SWP_NOSIZE | Win32.SWP_NOACTIVATE);
         }
 
         private void DrawCorners()
