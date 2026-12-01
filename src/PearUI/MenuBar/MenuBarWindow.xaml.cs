@@ -76,6 +76,7 @@ public partial class MenuBarWindow : OverlayWindow
             _edgeTimer.Start();
         }
         _appBar.Attach();
+        GlobalScreenCorners.BringToFront();
         ClipboardHistory.Instance.Start();
 
         WindowTracker.Instance.ForegroundChanged += OnForegroundChanged;
@@ -122,6 +123,7 @@ public partial class MenuBarWindow : OverlayWindow
                 t.Stop();
                 if (!IsVisible || _autoHidden) return;
                 Win32.SetWindowPos(Handle, Win32.HWND_TOPMOST, 0, 0, 0, 0, Win32.SWP_NOMOVE | Win32.SWP_NOSIZE | Win32.SWP_NOACTIVATE);
+                GlobalScreenCorners.BringToFront();
             };
             t.Start();
         }
@@ -168,6 +170,7 @@ public partial class MenuBarWindow : OverlayWindow
         if ((DateTime.Now - _lastFullScreen).TotalMilliseconds <= 700) return;
         _appBar?.Resume();
         if (!IsVisible && !_autoHidden) { Show(); _appBar?.UpdatePosition(); }
+        GlobalScreenCorners.BringToFront();
     }
 
     private void EdgeTick()
@@ -233,6 +236,7 @@ public partial class MenuBarWindow : OverlayWindow
         double eased = _slideTo == 0 ? t * t * t : 1 - Math.Pow(1 - t, 3); // ease in to hide, ease out to show
         _slide = _slideFrom + (_slideTo - _slideFrom) * eased;
         _appBar?.UpdatePosition();
+        GlobalScreenCorners.BringToFront();
         if (t >= 1)
         {
             _sliding = false;
